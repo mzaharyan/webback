@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №1 — Отчёт</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f8f0f2;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            color: #3e2c33;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 40px 45px;
+            box-shadow: 0 12px 28px rgba(180, 100, 120, 0.15);
+            border: 1px solid #f3d7df;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: #8f5a6b;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #eed5dd;
+            padding-bottom: 20px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 450;
+            color: #9d6b7a;
+            margin: 45px 0 20px 0;
+            border-bottom: 1px solid #eed5dd;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #b28394;
+            margin: 35px 0 15px 0;
+        }
+        .info-item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .info-item strong {
+            font-weight: 600;
+            color: #8f5a6b;
+            min-width: 60px;
+        }
+        .screens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0 20px 0;
+        }
+        .screenshot-card {
+            background: #fefafc;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 6px 14px rgba(160, 100, 120, 0.08);
+            transition: 0.2s ease;
+            border: 1px solid #f5e0e7;
+            display: flex;
+            flex-direction: column;
+        }
+        .screenshot-card:hover {
+            box-shadow: 0 10px 22px rgba(170, 100, 125, 0.15);
+            transform: translateY(-3px);
+        }
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid #f3d7df;
+            cursor: pointer;
+            background: #faf0f3;
+            transition: 0.1s;
+        }
+        .screenshot-card img:hover {
+            border-color: #d8a7b9;
+        }
+        .screenshot-card p {
+            margin: 14px 0 4px 0;
+            font-weight: 500;
+            color: #7c5565;
+            font-size: 1rem;
+            text-align: center;
+            background: #fcf2f6;
+            padding: 8px 0;
+            border-radius: 40px;
+            border: 1px solid #f3d7df;
+        }
+        .comment {
+            background: #faf1f5;
+            border-left: 6px solid #d8a7b9;
+            border-radius: 12px 20px 20px 12px;
+            padding: 18px 24px;
+            margin: 20px 0 30px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #3b2c32;
+            box-shadow: inset 0 0 0 1px #f8e2ea;
+            white-space: pre-line;
+        }
+        .command {
+            background: #2a2226;
+            color: #fad5e2;
+            padding: 14px 22px;
+            border-radius: 40px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1.1rem;
+            margin: 20px 0 12px 0;
+            border: 1px solid #b3889b;
+            box-shadow: inset 0 2px 5px #1e1519;
+            word-break: break-word;
+        }
+        .footer {
+            margin-top: 60px;
+            padding-top: 28px;
+            border-top: 2px solid #eed5dd;
+            text-align: center;
+            color: #7b5868;
+            font-size: 1.05rem;
+        }
+        .footer p {
+            margin: 6px 0;
+        }
+        ul, ol {
+            padding-left: 25px;
+            color: #4e3943;
+        }
+        li {
+            margin: 8px 0;
+        }
+        a {
+            color: #b0587a;
+            text-decoration: none;
+            border-bottom: 1px dotted #d8a7b9;
+        }
+        a:hover {
+            border-bottom: 2px solid #b0587a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Лабораторная работа №1</h1>
+
+
+        <!-- 1. SSH -->
+        <h2>1. Подключение по SSH</h2>
+        <div class="command">ssh u82463@kubsu-dev.ru -p 58528</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/1.png" alt="ssh connect" onclick="window.open(this.src)">
+                <p>Скриншот 1 — успешный вход</p>
+            </div>
+        </div>
+        <div class="comment">
+# Подключение к серверу выполнено через встроенный SSH-клиент Windows.
+# После ввода пароля получен доступ к командной оболочке.
+        </div>
+
+        <!-- 2. Ping -->
+        <h2>2. Ping (определение IP kubsu.ru)</h2>
+        <div class="command">ping -c 4 kubsu.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/2.png" alt="ping" onclick="window.open(this.src)">
+                <p>Скриншот 2 — результат ping</p>
+            </div>
+        </div>
+        <div class="comment">
+# ping отправил 4 ICMP-пакета, все получены обратно.
+# IP-адрес kubsu.ru: 185.13.84.92
+        </div>
+
+        <!-- 3. nslookup -->
+        <h2>3. nslookup (A и MX записи)</h2>
+
+        <h3>kubsu.ru</h3>
+        <div class="command">nslookup kubsu.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/3.png" alt="A kubsu.ru" onclick="window.open(this.src)">
+                <p>Скриншот 3 — A-запись</p>
+            </div>
+        </div>
+        <div class="command">nslookup -type=mx kubsu.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/4.png" alt="MX kubsu.ru" onclick="window.open(this.src)">
+                <p>Скриншот 4 — MX-запись</p>
+            </div>
+        </div>
+
+        <h3>kubsu-dev.ru</h3>
+        <div class="command">nslookup kubsu-dev.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/5.png" alt="A dev" onclick="window.open(this.src)">
+                <p>Скриншот 5 — A-запись</p>
+            </div>
+        </div>
+        <div class="command">nslookup -type=mx kubsu-dev.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/6.png" alt="MX dev" onclick="window.open(this.src)">
+                <p>Скриншот 6 — MX-запись</p>
+            </div>
+        </div>
+
+        <div class="comment">
+# A-запись: связывает домен с IPv4-адресом.
+# MX-запись: указывает почтовые серверы (приоритет — меньшее число = выше приоритет).
+
+        </div>
+
+        <!-- 4. whois -->
+        <h2>4. whois (дата регистрации доменов)</h2>
+        <div class="command">whois kubsu.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/7.png" alt="whois kubsu" onclick="window.open(this.src)">
+                <p>Скриншот 7 — whois kubsu.ru</p>
+            </div>
+        </div>
+        <div class="command">whois kubsu-dev.ru</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/8.png" alt="whois dev" onclick="window.open(this.src)">
+                <p>Скриншот 8 — whois kubsu-dev.ru</p>
+            </div>
+        </div>
+        <div class="comment">
+# В выводе whois ищем поля created / registration date.
+kubsu.ru     — 1998 03
+kubsu-dev.ru — 2020 02
+        </div>
+
+        <!-- 5. Создание папки на сервере -->
+        <h2>5. Создание каталога на сервере</h2>
+        <div class="command">ssh u82463@kubsu-dev.ru -p 58528</div>
+        <div class="command">mkdir -p www/web_lab1</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/9.png" alt="mkdir" onclick="window.open(this.src)">
+                <p>Скриншот 9 — создание папки</p>
+            </div>
+        </div>
+        <div class="comment">
+# На сервере создана директория ~/www/web_lab1 для файлов отчёта.
+        </div>
+
+        <!-- 6. SCP копирование -->
+        <h2>6. Копирование файлов на сервер (SCP)</h2>
+        <div class="command">scp -P 58528 -r C:\web_task\* u82463@kubsu-dev.ru:~/www/web_lab1/</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/10.png" alt="scp" onclick="window.open(this.src)">
+                <p>Скриншот 10 — передача через SCP</p>
+            </div>
+        </div>
+        <div class="comment">
+# SCP (Secure Copy) работает поверх SSH.
+# -P 58528 — порт, -r — рекурсивно, * — все файлы из текущей папки.
+# Файлы успешно скопированы на сервер.
+        </div>
+
+        <!-- 7. FileZilla (SFTP) -->
+        <h2>7. Копирование через SFTP (FileZilla)</h2>
+        <p><strong>Параметры подключения:</strong> хост sftp://kubsu-dev.ru, пользователь u82463, порт 58528</p>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/11.png" alt="filezilla connect" onclick="window.open(this.src)">
+                <p>Скриншот 11 — подключение в FileZilla</p>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/12.png" alt="filezilla download" onclick="window.open(this.src)">
+                <p>Скриншот 12 — скачивание в backup</p>
+            </div>
+        </div>
+        <div class="comment">
+# SFTP — расширение SSH для передачи файлов.
+# В левой панели — локальный компьютер, справа — сервер.
+# Файлы скачаны в локальную папку для подтверждения.
+        </div>
+
+        <!-- 8. Готовый сайт -->
+        <h2>8. Результат — открытая страница</h2>
+        <div class="command">http://u82463.kubsu-dev.ru/web_lab1/</div>
+        <div class="screens">
+            <div class="screenshot-card">
+                <img src="screenshots/13.png" alt="final site" onclick="window.open(this.src)">
+                <p>Скриншот 13 — итоговая страница</p>
+            </div>
+        </div>
+        <div class="comment">
+# Сайт доступен по указанному URL.
+# Все скриншоты и комментарии на месте.
+        </div>
+
+        <!-- Итоговый список -->
+        <h2>Выполненные шаги</h2>
+        <ol style="margin-bottom: 40px;">
+            <li>SSH-подключение к серверу (порт 58528)</li>
+            <li>ping kubsu.ru — получен IP</li>
+            <li>nslookup: A и MX для kubsu.ru и kubsu-dev.ru</li>
+            <li>whois: даты регистрации доменов</li>
+            <li>Создание каталога www/web_lab1</li>
+            <li>Копирование файлов через SCP</li>
+            <li>Подключение и скачивание через FileZilla (SFTP)</li>
+            <li>Проверка работоспособности сайта</li>
+        </ol>
+
+        <div class="footer">
+            <p><a href="http://u82463.kubsu-dev.ru/web_lab1/" target="_blank">http://u82463.kubsu-dev.ru/web_lab1/</a></p>
+            <p> Git-репозиторий: <a href="#">[ссылка на репозиторий]</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.screenshot-card img').forEach(img => {
+            img.addEventListener('click', function() {
+                window.open(this.src, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
